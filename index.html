@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>PromptCraft - Générateur de Prompts ChatGPT Gratuit</title>
+    <meta name="description" content="Générez gratuitement les meilleurs prompts ChatGPT en français. Modèles de prompts parfaits pour l'e-mail, LinkedIn, les candidatures, et le contenu.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PromptCraft - Générateur de Prompts ChatGPT Gratuit">
+    <meta property="og:description" content="Créez le prompt ChatGPT parfait pour n'importe quelle situation en quelques secondes. Des modèles gratuits 100% en français.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and animations */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+        
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.3);
+        }
+        .glass-input option {
+            background-color: #0f172a; /* Slate 900 */
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen font-sans text-gray-100 flex py-12 px-4 justify-center">
+    <!-- Overlay for background image -->
+    <div class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-0"></div>
+
+    <main class="relative z-10 w-full max-w-3xl flex flex-col gap-6">
+        <header class="text-center mb-6">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500 flex items-center justify-center gap-3 drop-shadow-sm">
+                <i class="fa-solid fa-wand-magic-sparkles text-teal-400"></i> PromptCraft
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 font-light">Créez le prompt ChatGPT parfait pour n'importe quelle situation en quelques secondes.</p>
+        </header>
+
+        <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 md:p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]">
+            <div class="mb-8">
+                <label for="useCase" class="block text-sm md:text-base font-medium text-gray-200 mb-2">Que souhaitez-vous créer ?</label>
+                <div class="relative">
+                    <select id="useCase" class="glass-input w-full rounded-xl py-3.5 px-5 appearance-none cursor-pointer text-lg font-medium">
+                        <option value="" disabled selected>Sélectionnez un cas d'usage...</option>
+                        <option value="linkedin">👔 Post LinkedIn</option>
+                        <option value="email">✉️ Email Professionnel</option>
+                        <option value="job">💼 Candidature</option>
+                        <option value="content">📝 Création de Contenu</option>
+                        <option value="support">🎧 Support Client</option>
+                        <option value="instagram">📱 Post Instagram</option>
+                        <option value="ecommerce">🛒 Fiche produit e-commerce</option>
+                        <option value="newsletter">📧 Newsletter</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-gray-400">
+                        <i class="fa-solid fa-chevron-down text-lg"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Fields Container -->
+            <div id="dynamicFields" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 transition-all duration-300 ease-in-out">
+                <!-- Fallback Initial State -->
+                <div class="col-span-1 md:col-span-2 text-center text-gray-400 py-8 border-2 border-dashed border-white/10 rounded-xl bg-white/5">
+                    <i class="fa-solid fa-layer-group text-3xl mb-3 opacity-50"></i>
+                    <p>Veuillez sélectionner un cas d'usage ci-dessus pour commencer.</p>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="w-full bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white font-semibold py-4 px-6 rounded-xl shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(20,184,166,0.4)] flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none text-lg" disabled>
+                <i class="fa-solid fa-bolt"></i> Générer le Prompt
+            </button>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="hidden bg-white/10 backdrop-blur-xl border border-teal-500/30 rounded-3xl p-6 md:p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] transition-all duration-500 ease-in-out relative overflow-hidden mt-2">
+            <!-- Decorative glow -->
+            <div class="absolute -top-20 -right-20 w-48 h-48 bg-teal-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-4">
+                <h2 class="text-xl md:text-2xl font-semibold text-teal-400 flex items-center gap-2">
+                    <i class="fa-solid fa-robot"></i> Votre Prompt est Prêt
+                </h2>
+                <button id="copyBtn" class="text-gray-200 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg py-2 px-5 transition-all flex items-center gap-2 text-sm md:text-base font-medium border border-white/10 shadow-sm w-full sm:w-auto justify-center">
+                    <i class="fa-regular fa-copy"></i> <span id="copyText">Copier le Prompt</span>
+                </button>
+            </div>
+            
+            <div class="relative group mt-2">
+                <textarea id="outputPrompt" readonly class="w-full glass-input rounded-xl py-4 px-5 min-h-[220px] resize-y text-gray-100 leading-relaxed font-light text-base md:text-lg focus:ring-0" placeholder="Le prompt généré apparaîtra ici..."></textarea>
+            </div>
+        </div>
+
+        <!-- Recommended Tools Section -->
+        <section class="mt-8 mb-4 animate-fade-in" style="animation-delay: 0.1s; opacity: 0;">
+            <h2 class="text-xl md:text-2xl font-semibold text-white mb-6 flex items-center gap-3 drop-shadow-sm">
+                <span class="text-2xl">🛠️</span> Outils recommandés pour aller plus loin
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-xl hover:-translate-y-1 hover:bg-white/10 hover:border-teal-500/30 hover:shadow-[0_8px_32px_0_rgba(20,184,166,0.15)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="text-3xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">🤖</div>
+                    <h3 class="text-lg font-semibold text-teal-300 mb-2">ChatGPT Plus</h3>
+                    <p class="text-sm text-gray-300 font-light mb-6 flex-grow leading-relaxed">Utilisez vos prompts avec le meilleur modèle IA</p>
+                    <a href="#" class="w-full text-center text-sm font-semibold bg-white/5 hover:bg-teal-500/20 border border-white/10 hover:border-teal-500/50 text-white rounded-xl py-3 transition-all duration-300">
+                        Essayer gratuitement
+                    </a>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-xl hover:-translate-y-1 hover:bg-white/10 hover:border-cyan-500/30 hover:shadow-[0_8px_32px_0_rgba(6,182,212,0.15)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="text-3xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">📝</div>
+                    <h3 class="text-lg font-semibold text-cyan-300 mb-2">Notion AI</h3>
+                    <p class="text-sm text-gray-300 font-light mb-6 flex-grow leading-relaxed">Organisez et rédigez avec l'IA intégrée</p>
+                    <a href="#" class="w-full text-center text-sm font-semibold bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 text-white rounded-xl py-3 transition-all duration-300">
+                        Essayer gratuitement
+                    </a>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-xl hover:-translate-y-1 hover:bg-white/10 hover:border-blue-500/30 hover:shadow-[0_8px_32px_0_rgba(59,130,246,0.15)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="text-3xl mb-4 group-hover:scale-110 transition-transform origin-bottom-left">⚡</div>
+                    <h3 class="text-lg font-semibold text-blue-300 mb-2">Jasper</h3>
+                    <p class="text-sm text-gray-300 font-light mb-6 flex-grow leading-relaxed">Générez du contenu marketing en quelques secondes</p>
+                    <a href="#" class="w-full text-center text-sm font-semibold bg-white/5 hover:bg-blue-500/20 border border-white/10 hover:border-blue-500/50 text-white rounded-xl py-3 transition-all duration-300">
+                        Essayer gratuitement
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const config = {
+            linkedin: {
+                fields: [
+                    { id: 'li_topic', label: 'Sujet / Message principal', type: 'text', placeholder: 'ex. 5 astuces pour le télétravail' },
+                    { id: 'li_title', label: 'Votre Poste', type: 'text', placeholder: 'ex. Développeur Senior' },
+                    { id: 'li_tone', label: 'Ton', type: 'select', options: ['Professionnel', 'Engageant', 'Storytelling', 'Controversé', 'Inspirant', 'Décontracté'] }
+                ],
+                generate: (data) => `Agis comme un expert en copywriting sur LinkedIn et un ${data.li_title || 'professionnel'}. Rédige un post LinkedIn très engageant sur : "${data.li_topic}". 
+
+Exigences :
+- Ton : ${data.li_tone}.
+- Accroche : Commence par une phrase d'ouverture forte et captivante.
+- Corps du texte : Divise le contenu en paragraphes courts et percutants (1-2 phrases max). Utilise des puces si nécessaire.
+- Appel à l'action (CTA) : Termine par une question ou une affirmation qui encourage les lecteurs à laisser un commentaire.
+- Formatage : Inclus 2-3 emojis pertinents naturellement. Ajoute 3-5 hashtags pertinents à la fin.
+- Longueur cible : ~150-250 mots.`
+            },
+            email: {
+                fields: [
+                    { id: 'em_recipient', label: 'Destinataire', type: 'text', placeholder: 'ex. Client potentiel, Patron, Collègue' },
+                    { id: 'em_objective', label: 'Objectif / Point principal', type: 'text', placeholder: 'ex. Demander une prolongation de délai' },
+                    { id: 'em_tone', label: 'Ton', type: 'select', options: ['Professionnel', 'Formel', 'Amical', 'Direct', 'Persuasif', 'Urgent'] }
+                ],
+                generate: (data) => `Rédige un e-mail à mon ${data.em_recipient}. 
+                
+Objectif : ${data.em_objective}
+
+Exigences :
+- Ton : ${data.em_tone}.
+- Objet : Propose 3 options claires, concises et accrocheuses pour l'objet de l'e-mail au début.
+- Structure : Une ouverture claire, le point principal expliqué de manière concise dans le corps du texte, et une formule de politesse pour conclure.
+- Actions : Inclus un appel à l'action clair ou les prochaines étapes spécifiques si approprié.
+- Fais en sorte que l'e-mail soit globalement facile à lire en diagonale.`
+            },
+            job: {
+                fields: [
+                    { id: 'job_role', label: 'Poste visé', type: 'text', placeholder: 'ex. Chef de Produit' },
+                    { id: 'job_company', label: "Nom de l'entreprise", type: 'text', placeholder: 'ex. Google' },
+                    { id: 'job_skills', label: 'Compétences/Expériences clés à mettre en avant', type: 'textarea', placeholder: "ex. 5 ans en Agile, direction d'une équipe de 10 personnes..." }
+                ],
+                generate: (data) => `Agis comme un coach de carrière expert et un recruteur de cadres. Je postule pour le poste de ${data.job_role} chez ${data.job_company}. 
+
+Rédige une lettre de motivation (ou un message d'approche directe pour le responsable du recrutement) convaincante, moderne et très personnalisée.
+
+Compétences et expériences clés à mettre en avant :
+${data.job_skills}
+
+Exigences :
+- Ton : Confiant, professionnel, enthousiaste et authentique.
+- Longueur : Moins de 300 mots. Va à l'essentiel.
+- Structure : 
+  1. Une accroche forte et non générique.
+  2. Un corps de texte concis qui relie mes compétences spécifiques à la valeur que je peux apporter à ${data.job_company}.
+  3. Une conclusion professionnelle avec un appel à l'action clair (ex. proposer un bref échange).`
+            },
+            content: {
+                fields: [
+                    { id: 'ct_platform', label: 'Plateforme', type: 'select', options: ['Thread Twitter/X', 'Article de Blog', 'Script YouTube', 'Newsletter', 'Légende Instagram'] },
+                    { id: 'ct_subject', label: 'Sujet / Thème', type: 'text', placeholder: "ex. L'avenir de l'IA dans la santé" },
+                    { id: 'ct_audience', label: 'Public Cible', type: 'text', placeholder: 'ex. Débutants, Passionnés de Tech, Fondateurs' }
+                ],
+                generate: (data) => `Agis comme un créateur de contenu et un stratège expert. Crée une ébauche très engageante pour un(e) ${data.ct_platform} sur : "${data.ct_subject}".
+
+Public Cible : ${data.ct_audience}
+
+Exigences :
+- Optimise le format, le rythme et le style spécifiquement pour un(e) ${data.ct_platform}.
+- Accroche : Inclus un titre ou une accroche captivante pour arrêter le défilement (scroll) immédiatement.
+- Structure : Décompose le sujet en points ou sections faciles à digérer.
+- Ton : Maintiens une voix qui résonne profondément avec ${data.ct_audience}.
+- Suppléments : Propose des suggestions d'éléments visuels (images, graphiques, séquences vidéo) le cas échéant.`
+            },
+            support: {
+                fields: [
+                    { id: 'sup_issue', label: 'Problème du client', type: 'textarea', placeholder: 'ex. Colis retardé de 3 semaines' },
+                    { id: 'sup_resolution', label: 'Résolution / Action entreprise', type: 'textarea', placeholder: 'ex. Remboursement intégral et code promo de 20% offerts' },
+                    { id: 'sup_tone', label: 'Ton', type: 'select', options: ['Empathique', 'Désolé', 'Neutre', 'Reconnaissant', 'Ferme mais Poli'] }
+                ],
+                generate: (data) => `Agis comme un spécialiste senior du support client. Rédige une réponse fluide et professionnelle à un client rencontrant le problème suivant :
+"${data.sup_issue}"
+
+Résolution ou action entreprise : 
+"${data.sup_resolution}"
+
+Exigences :
+- Ton : ${data.sup_tone} et très professionnel.
+- Structure : 
+  1. Reconnais et valide clairement le problème du client.
+  2. Explique la résolution ou les prochaines étapes sans jargon d'entreprise.
+  3. Conclus poliment et propose de l'aide supplémentaire si nécessaire.
+- Formate la réponse comme un e-mail ou un message de chat prêt à être envoyé.`
+            },
+            instagram: {
+                fields: [
+                    { id: 'ig_subject', label: 'Sujet', type: 'text', placeholder: 'ex. Lancement nouveau produit' },
+                    { id: 'ig_audience', label: 'Audience Cible', type: 'text', placeholder: 'ex. Jeunes actifs, Passionnés de mode' },
+                    { id: 'ig_tone', label: 'Ton', type: 'select', options: ['Enthousiaste', 'Humoristique', 'Inspirant', 'Authentique', 'Éducatif'] }
+                ],
+                generate: (data) => `Agis comme un expert en marketing digital sur Instagram. Rédige une légende captivante pour un post Instagram sur : "${data.ig_subject}".
+
+Audience Cible : ${data.ig_audience}
+
+Exigences :
+- Ton : ${data.ig_tone}.
+- Accroche : Une première phrase percutante qui donne envie de lire la suite ("Stop the scroll").
+- Corps : Texte aéré, authentique, créant du lien avec la communauté.
+- Visuel : Suggère une idée de visuel (photo ou vidéo) pour accompagner le post.
+- Appel à l'action (CTA) : Inclus une question pour générer des commentaires ou incite à un clic en bio.
+- Hashtags : Ajoute un bloc de 5 à 7 hashtags pertinents.`
+            },
+            ecommerce: {
+                fields: [
+                    { id: 'ec_name', label: 'Nom du produit', type: 'text', placeholder: 'ex. Montre Connectée X200' },
+                    { id: 'ec_features', label: 'Caractéristiques principales', type: 'textarea', placeholder: 'ex. Étanche 50m, Autonomie 1 semaine, Cardiofréquencemètre' },
+                    { id: 'ec_target', label: 'Cible', type: 'text', placeholder: 'ex. Sportifs, Coureurs débutants' }
+                ],
+                generate: (data) => `Agis comme un copywriter expert en e-commerce. Rédige une fiche produit hautement persuasive pour : "${data.ec_name}".
+
+Public visé : ${data.ec_target}
+Caractéristiques principales : 
+${data.ec_features}
+
+Exigences :
+- Titre : Accrocheur et optimisé SEO.
+- Bénéfices : Traduis les caractéristiques données en avantages concrets pour l'utilisateur.
+- Structure : Utilise des puces (bullet points) pour une lecture facile et aérée.
+- Ton : Convaincant, rassurant, orienté conversion.
+- Appel à l'action : Termine avec un CTA irrésistible incitant à l'achat immédiat.`
+            },
+            newsletter: {
+                fields: [
+                    { id: 'nl_subject', label: 'Sujet', type: 'text', placeholder: "ex. Récapitulatif mensuel de l'industrie" },
+                    { id: 'nl_audience', label: "Type d'audience", type: 'text', placeholder: "ex. Abonnés fidèles, Nouveaux prospects" },
+                    { id: 'nl_objective', label: "Objectif de l'email", type: 'text', placeholder: "ex. Annoncer une promotion, Fidéliser" }
+                ],
+                generate: (data) => `Agis comme un expert en e-mail marketing. Rédige une newsletter captivante et structurée sur le sujet suivant : "${data.nl_subject}".
+
+Type d'audience : ${data.nl_audience}
+Objectif visé : ${data.nl_objective}
+
+Exigences :
+- Objet de l'e-mail : Propose 3 lignes d'objet (subject lines) intrigantes et optimisées pour le taux d'ouverture.
+- Introduction : Personnalise le message (ex. "Bonjour [Prénom]") et utilise une accroche qui capte l'attention dès les premières lignes.
+- Contenu : Rédige des paragraphes courts et percutants, axés sur la valeur ajoutée pour le lecteur.
+- Appel à l'action (CTA) : Un CTA unique, clair et visible, aligné sur l'objectif de l'e-mail.
+- Ton : Chaleureux, engageant et direct.`
+            }
+        };
+
+        const useCaseSelect = document.getElementById('useCase');
+        const dynamicFields = document.getElementById('dynamicFields');
+        const generateBtn = document.getElementById('generateBtn');
+        const resultSection = document.getElementById('resultSection');
+        const outputPrompt = document.getElementById('outputPrompt');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyText = document.getElementById('copyText');
+
+        // Render fields based on selection
+        useCaseSelect.addEventListener('change', (e) => {
+            const selected = e.target.value;
+            if (!selected || !config[selected]) return;
+
+            generateBtn.disabled = false;
+            
+            const fields = config[selected].fields;
+            let html = '';
+
+            fields.forEach((field, index) => {
+                // Determine layout: textareas take full width, else half width unless it's the last odd item
+                const isTextarea = field.type === 'textarea';
+                const isLastOdd = fields.length % 2 !== 0 && index === fields.length - 1;
+                const colSpanClass = isTextarea || isLastOdd ? 'col-span-1 md:col-span-2' : 'col-span-1';
+                
+                html += `<div class="${colSpanClass} animate-fade-in" style="animation-delay: ${index * 0.05}s; opacity: 0;">`;
+                html += `<label for="${field.id}" class="block text-sm font-medium text-gray-300 mb-2">${field.label}</label>`;
+                
+                if (field.type === 'select') {
+                    html += `<div class="relative">
+                        <select id="${field.id}" class="glass-input w-full rounded-xl py-3 px-4 appearance-none cursor-pointer">`;
+                    field.options.forEach(opt => {
+                        html += `<option value="${opt}">${opt}</option>`;
+                    });
+                    html += `</select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </div>
+                    </div>`;
+                } else if (field.type === 'textarea') {
+                    html += `<textarea id="${field.id}" class="glass-input w-full rounded-xl py-3 px-4 h-28 resize-y leading-relaxed" placeholder="${field.placeholder}"></textarea>`;
+                } else {
+                    html += `<input type="text" id="${field.id}" class="glass-input w-full rounded-xl py-3 px-4" placeholder="${field.placeholder}">`;
+                }
+                
+                html += `</div>`;
+            });
+
+            dynamicFields.innerHTML = html;
+            resultSection.classList.add('hidden');
+        });
+
+        // Generate prompt
+        generateBtn.addEventListener('click', () => {
+            const selected = useCaseSelect.value;
+            if (!selected || !config[selected]) return;
+
+            const data = {};
+            const fields = config[selected].fields;
+
+            fields.forEach(field => {
+                const el = document.getElementById(field.id);
+                // Grab value, fallback to default or empty
+                data[field.id] = el.value.trim();
+                
+                // Visual cue for empty fields
+                if (!data[field.id] && field.type !== 'select') {
+                    el.classList.add('border-rose-400/50', 'bg-rose-500/5');
+                    setTimeout(() => el.classList.remove('border-rose-400/50', 'bg-rose-500/5'), 2000);
+                }
+            });
+
+            // UI feedback during generation
+            const originalHTML = generateBtn.innerHTML;
+            generateBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Création de votre prompt...';
+            generateBtn.disabled = true;
+            generateBtn.classList.add('opacity-80');
+
+            setTimeout(() => {
+                const generatedText = config[selected].generate(data);
+                
+                outputPrompt.value = generatedText;
+                resultSection.classList.remove('hidden');
+                
+                // Slight delay before scrolling to ensure element is visible
+                setTimeout(() => {
+                    resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 50);
+
+                generateBtn.innerHTML = originalHTML;
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-80');
+                
+                // Reset copy button state
+                copyText.innerText = 'Copier le Prompt';
+                copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> <span id="copyText">Copier le Prompt</span>';
+                copyBtn.classList.remove('text-teal-400', 'border-teal-400/50', 'bg-teal-400/10');
+            }, 600); // Artificial delay to make it feel like "work" is being done
+        });
+
+        // Copy functionality
+        copyBtn.addEventListener('click', () => {
+            if (!outputPrompt.value) return;
+            
+            outputPrompt.select();
+            navigator.clipboard.writeText(outputPrompt.value).then(() => {
+                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span id="copyText">Copié !</span>';
+                copyBtn.classList.add('text-teal-400', 'border-teal-400/50', 'bg-teal-400/10');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> <span id="copyText">Copier le Prompt</span>';
+                    copyBtn.classList.remove('text-teal-400', 'border-teal-400/50', 'bg-teal-400/10');
+                }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                copyBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> <span id="copyText">Échec de la copie</span>';
+            });
+        });
+    </script>
+</body>
+</html>
